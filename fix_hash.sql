@@ -1,0 +1,2 @@
+UPDATE usuarios SET password_hash = '$2y$12$IHuXd7T09FzJZLMLBJ1lc.wndcd1roltgmyRbHHBwMVRgaxVGNMiW' WHERE email = 'cliente@test.com';
+UPDATE usuarios SET password_hash = '$2y$12$IHuXd7T09FzJZLMLBJ1lc.wndcd1roltgmyRbHHBwMVRgaxVGNMiW' WHERE email = 'admin@test.com';

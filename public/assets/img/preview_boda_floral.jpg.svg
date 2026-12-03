@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FDF8F3"/>
+      <stop offset="100%" style="stop-color:#F0C0C0"/>
+    </linearGradient>
+    <linearGradient id="rose1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#D47A7A"/>
+      <stop offset="100%" style="stop-color:#F0C0C0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg2)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="url(#rose1)" stroke-width="2" rx="10"/>
+  <text x="200" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#1A1A1A">Flores de Primavera</text>
+  <text x="200" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#D47A7A">Invitación de Boda</text>
+  <!-- Flores decorativas -->
+  <g fill="url(#rose1)" opacity="0.3">
+    <circle cx="100" cy="100" r="30"/>
+    <circle cx="300" cy="100" r="30"/>
+    <circle cx="100" cy="400" r="30"/>
+    <circle cx="300" cy="400" r="30"/>
+  </g>
+  <circle cx="200" cy="280" r="60" fill="none" stroke="url(#rose1)" stroke-width="2"/>
+  <text x="200" y="285" text-anchor="middle" font-size="36">🌸</text>
+  <text x="200" y="370" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1A1A1A">20 de Abril, 2025</text>
+  <text x="200" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#666">17:00 hrs • Jardín Botánico</text>
+  <rect x="130" y="430" width="140" height="40" rx="8" fill="url(#rose1)"/>
+  <text x="200" y="458" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1A1A1A">Ver Demo</text>
+</svg>

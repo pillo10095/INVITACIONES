@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A1A"/>
+      <stop offset="100%" style="stop-color:#2D2D2D"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C9A84C"/>
+      <stop offset="100%" style="stop-color:#FFD700"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg3)"/>
+  <!-- Efectos de luz/brillo -->
+  <defs>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#C9A84C;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="180" fill="url(#glow1)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="url(#gold3)" stroke-width="2" rx="10"/>
+  <text x="200" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-weight="bold" fill="#FFD700">XV Años</text>
+  <text x="200" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#E8D4A8">Quinceañera</text>
+  <!-- Número 15 brillante -->
+  <text x="200" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="80" font-weight="bold" fill="url(#gold3)">15</text>
+  <!-- Cuenta regresiva -->
+  <rect x="120" y="340" width="160" height="60" rx="10" fill="#1A1A1A" stroke="url(#gold3)" stroke-width="2"/>
+  <text x="200" y="375" text-anchor="middle" font-family="monospace" font-size="24" fill="#FFD700">42:18:30</text>
+  <text x="200" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#E8D4A8">Días  Horas  Min</text>
+  <text x="200" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#E8D4A8">12 de Agosto, 2025 • 19:00 hrs</text>
+  <rect x="130" y="460" width="140" height="40" rx="8" fill="url(#gold3)"/>
+  <text x="200" y="488" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1A1A1A">Ver Demo</text>
+</svg>

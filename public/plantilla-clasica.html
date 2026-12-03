@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofía & Mateo · Invitación Clásica</title>
+<meta name="description" content="Invitación de boda digital — plantilla Invitación Clásica. Sábado 13 de noviembre de 2027, San Miguel de Allende, Guanajuato.">
+<meta name="theme-color" content="#FAF7F2">
+
+<!-- Tailwind CSS (CDN, no build step) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FAF7F2',
+          carbon: '#1C1917',
+          stone: '#6B655E',
+          gold: '#A6833B',
+          champagne: '#D4A843'
+        },
+        fontFamily: {
+          cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          jakarta: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+        },
+        transitionDuration: {
+          'luxury': '400ms',
+          'luxury-slow': '600ms'
+        },
+        transitionTimingFunction: {
+          'luxury': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Base ---------- */
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; overflow-x: hidden; }
+  body {
+    background-color: #FAF7F2;
+    color: #1C1917;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection { background: #A6833B; color: #FAF7F2; }
+
+  /* Focus visibility (keyboard accessibility) */
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #A6833B;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Editorial helpers ---------- */
+  .label {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .hairline { border-top: 1px solid rgba(166, 131, 59, 0.35); }
+  .hairline-fine { border-top: 1px solid rgba(166, 131, 59, 0.2); }
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(166,131,59,0.03), transparent 55%),
+      radial-gradient(circle at 85% 70%, rgba(166,131,59,0.025), transparent 50%);
+  }
+  .historia-texto {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.125rem, 1.4vw, 1.35rem);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.015em;
+    color: #2A2520;
+    max-width: 58ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* ---------- Luxury micro-interactions ---------- */
+  .btn-luxury {
+    position: relative;
+    overflow: hidden;
+    transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0));
+    transform: translateX(-100%);
+    transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-luxury:hover::before { transform: translateX(100%); }
+  .btn-luxury:active { transform: scale(0.98); }
+  .btn-luxury:focus-visible { outline-offset: 4px; }
+
+  .link-luxury {
+    position: relative;
+    transition: color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .link-luxury::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .link-luxury:hover::after { width: 100%; }
+
+  .input-luxury {
+    transition: border-color 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .input-luxury:focus {
+    box-shadow: 0 0 0 3px rgba(166, 131, 59, 0.15);
+  }
+
+  .card-luxury {
+    transition: transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .card-luxury:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(28, 25, 23, 0.08);
+    border-color: rgba(166, 131, 59, 0.5);
+  }
+
+  .reveal-luxury {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+  }
+  .reveal-luxury.is-visible { opacity: 1; transform: translateY(0); }
+
+  .hero-in-luxury { opacity: 0; animation: heroFadeLuxury 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+  .hero-in-luxury.d1 { animation-delay: 0.10s; }
+  .hero-in-luxury.d2 { animation-delay: 0.28s; }
+  .hero-in-luxury.d3 { animation-delay: 0.46s; }
+  .hero-in-luxury.d4 { animation-delay: 0.64s; }
+  .hero-in-luxury.d5 { animation-delay: 0.82s; }
+  @keyframes heroFadeLuxury {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Countdown number flip animation */
+  .cd-num { transition: transform 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 200ms; }
+  .cd-num.flip { transform: rotateX(90deg); opacity: 0; }
+  .cd-num.flip-in { animation: flipIn 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+  @keyframes flipIn {
+    from { transform: rotateX(-90deg); opacity: 0; }
+    to   { transform: rotateX(0); opacity: 1; }
+  }
+
+  /* Toast luxury */
+  .toast-luxury {
+    transform: translateX(-50%) translateY(20px) scale(0.95);
+    opacity: 0;
+    transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .toast-luxury.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+
+  /* ---------- Ornamental frame system (refined, delicate) ---------- */
+  .ornamental-delicate {
+    position: relative;
+    isolation: isolate;
+  }
+  .ornamental-delicate::before {
+    content: "";
+    position: absolute;
+    inset: -2%;
+    background-image: url("assets/img/fondo-clasica.jpg");
+    background-size: 110% 110%;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 70%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 70%, transparent 100%);
+  }
+  .ornamental-delicate > .ornamental-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section divider - editorial hairline with gold accent */
+  .section-divider {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(166,131,59,0.4), transparent);
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border: 1px solid rgba(166,131,59,0.4);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .section-divider::before { left: -20px; }
+  .section-divider::after { right: -20px; }
+
+  /* Hero specific - even more refined */
+  .hero-ornamental {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-ornamental::before {
+    content: "";
+    position: absolute;
+    inset: -2.5%;
+    background-image: url("assets/img/fondo-clasica.jpg");
+    background-size: 108% 108%;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    opacity: 0.65;
+    mask-image: radial-gradient(ellipse 82% 85% at 50% 50%, black 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 82% 85% at 50% 50%, black 55%, transparent 100%);
+  }
+  .hero-ornamental > .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    padding: 3rem 1.5rem;
+  }
+
+  /* Monogram seal refined */
+  .monogram-seal {
+    width: 80px;
+    height: 80px;
+    transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 500ms;
+  }
+  .monogram-seal:hover {
+    transform: rotate(6deg) scale(1.02);
+  }
+
+  /* Demo bar luxury */
+  .demo-bar {
+    background: linear-gradient(180deg, rgba(250,247,242,0.98), rgba(250,247,242,0.92));
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(166,131,59,0.18);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal-luxury, .hero-in-luxury { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+    .btn-luxury, .link-luxury, .input-luxury, .card-luxury, .monogram-seal,
+    .cd-num, .toast-luxury { transition: none !important; animation: none !important; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* Landscape phone hero adjustment */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .hero-ornamental::before { display: none; }
+    .hero-ornamental > .hero-content { padding: 2rem 1.5rem; }
+  }
+
+  /* Print styles */
+  @media print {
+    .demo-bar, .toast-luxury, #rsvp-note, .btn-luxury { display: none !important; }
+    .hero-ornamental::before { opacity: 0.25; }
+    .ornamental-delicate::before { opacity: 0.1; }
+  }
+
+  /* Minimum tap targets */
+  .btn-luxury, .link-luxury, .input-luxury, select, [role="button"] {
+    min-height: 44px; min-width: 44px;
+  }
+  a, button { min-height: 44px; min-width: 44px; }
+  p a, li a, figcaption a, .text-stone a, .text-carbon a { min-height: auto; min-width: auto; display: inline; }
+
+</style>
+</head>
+
+<body class="paper-grain antialiased">
+
+<!-- ============ DEMO / SALES BAR (luxury, minimal) ============ -->
+<header class="demo-bar fixed top-0 inset-x-0 z-50">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-3">
+    <p class="label text-stone truncate">
+      <span class="text-carbon">Invitación Clásica</span>
+      <span class="hidden sm:inline text-gold/60"> · Demo</span>
+    </p>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" data-demo-action="edit"
+              class="btn-luxury label border border-carbon/30 text-carbon px-3 sm:px-4 py-1.5 sm:py-1 min-h-[44px] rounded-full hover:bg-carbon hover:text-ivory hover:border-carbon">
+        <span class="hidden sm:inline">Probar edición</span>
+        <span class="sm:hidden">Editar</span>
+      </button>
+      <button type="button" data-demo-action="request"
+              class="btn-luxury label bg-carbon text-ivory px-3 sm:px-4 py-1.5 sm:py-1 min-h-[44px] rounded-full hover:bg-champagne hover:text-carbon hover:border-champagne border border-transparent">
+        <span class="hidden sm:inline">Solicitar plantilla</span>
+        <span class="sm:hidden">Solicitar</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Body offset so content never sits under the fixed bar -->
+<div class="pt-12 sm:pt-14">
+
+<main>
+
+  <!-- ============ 1. HERO / PORTADA ============ -->
+  <section aria-label="Portada de la invitación"
+           class="hero-ornamental min-h-[calc(100svh-3.5rem)] flex flex-col items-center justify-center text-center px-6 py-16 sm:py-24 bg-[#FBFAF6] relative">
+
+    <!-- Ornamental gold frame background (decorative) -->
+    <img src="assets/img/fondo-clasica.jpg" alt="" aria-hidden="true"
+         width="1400" height="2508" fetchpriority="high" class="hero-frame">
+
+    <div class="hero-content">
+      <!-- Monogram seal -->
+      <div class="hero-in-luxury d1">
+        <svg class="monogram-seal mx-auto" width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="Sello con las iniciales S y M">
+          <circle cx="40" cy="40" r="37" fill="none" stroke="#A6833B" stroke-width="0.75"/>
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#A6833B" stroke-width="0.4" opacity="0.5"/>
+          <text x="40" y="48" text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-style="italic"
+                fill="#A6833B">S & M</text>
+        </svg>
+      </div>
+
+      <p class="hero-in-luxury d1 label text-stone mt-6 max-w-md leading-relaxed">
+        Con la bendición de Dios y de nuestras familias
+      </p>
+
+      <div class="hero-in-luxury d1 section-divider mt-6" aria-hidden="true"></div>
+
+      <!-- Names -->
+      <h1 class="hero-in-luxury d2 font-cormorant font-medium text-carbon leading-[1.02] mt-8 tracking-tight text-3xl sm:text-5xl lg:text-6xl">
+        Sofía
+        <em class="not-italic text-gold font-normal italic align-baseline">&</em>
+        Mateo
+      </h1>
+
+      <!-- Date & place -->
+      <p class="hero-in-luxury d3 label text-carbon mt-6 text-sm sm:text-base">
+        Sábado <span class="text-gold">·</span> 13 de Noviembre de 2027
+      </p>
+      <p class="hero-in-luxury d3 font-cormorant italic text-stone text-lg sm:text-xl mt-2">
+        San Miguel de Allende, Gto.
+      </p>
+
+      <!-- Countdown -->
+      <div class="hero-in-luxury d4 w-full max-w-xl mt-10" aria-label="Cuenta regresiva para la ceremonia">
+        <div class="grid grid-cols-4 gap-1 sm:gap-3">
+          <div class="px-2 py-3 text-center">
+            <p id="cd-days" class="font-cormorant cd-num text-carbon tabular-nums text-2xl sm:text-3xl">000</p>
+            <p class="label text-stone mt-1.5 text-[10px]">Días</p>
+          </div>
+          <div class="px-2 py-3 text-center border-l border-gold/25">
+            <p id="cd-hours" class="font-cormorant cd-num text-carbon tabular-nums text-2xl sm:text-3xl">00</p>
+            <p class="label text-stone mt-1.5 text-[10px]">Horas</p>
+          </div>
+          <div class="px-2 py-3 text-center border-l border-gold/25">
+            <p id="cd-mins" class="font-cormorant cd-num text-carbon tabular-nums text-2xl sm:text-3xl">00</p>
+            <p class="label text-stone mt-1.5 text-[10px]">Min</p>
+          </div>
+          <div class="px-2 py-3 text-center border-l border-gold/25">
+            <p id="cd-secs" class="font-cormorant cd-num text-carbon tabular-nums text-2xl sm:text-3xl">00</p>
+            <p class="label text-stone mt-1.5 text-[10px]">Seg</p>
+          </div>
+        </div>
+        <div class="section-divider mt-6" aria-hidden="true"></div>
+      </div>
+
+      <!-- Gentle scroll cue -->
+      <a href="#bienvenida"
+         class="hero-in-luxury d5 link-luxury label text-stone hover:text-gold mt-10 inline-flex items-center gap-2 min-h-[44px] px-4">
+        Descubrir
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2.5 6.5L6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </a>
+    </div><!-- /.hero-content -->
+  </section>
+
+  <!-- ============ 2. WELCOME STORY ============ -->
+  <section id="bienvenida" aria-labelledby="bienvenida-title"
+           class="ornamental-delicate px-6 py-20 sm:py-28 border-t border-gold/20">
+    <div class="ornamental-inner mx-auto max-w-3xl text-center reveal-luxury">
+      <p class="label text-gold">Nuestra historia</p>
+      <h2 id="bienvenida-title" class="font-cormorant italic font-normal text-carbon
+                 text-3xl sm:text-5xl leading-snug mt-5">
+        Hoy queremos rodearnos de quienes han sido parte de nuestra historia
+      </h2>
+      <p class="historia-texto mt-7">
+        Después de varios años caminando juntos, decidimos celebrar este comienzo con una
+        ceremonia sencilla y una fiesta hecha para compartir. Tu presencia es la parte más
+        importante de nuestro día: gracias por acompañarnos en San Miguel de Allende.
+      </p>
+      <div class="section-divider mt-8" aria-hidden="true"></div>
+    </div>
+
+    <!-- Editorial photo: real photography (optimized asset) -->
+    <div class="ornamental-inner mx-auto max-w-4xl mt-12 reveal-luxury" style="transition-delay: 0.12s;">
+      <figure class="relative max-w-lg mx-auto">
+        <img src="assets/img/demo-boda-pareja.jpg"
+             alt="Sofía y Mateo abrazados bajo luces cálidas durante su celebración"
+             width="896" height="1200" loading="lazy" decoding="async"
+             class="block w-full h-auto rounded-[2px] border border-gold/20 shadow-[0_2px_12px_-2px_rgba(28,25,23,0.06)]">
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-carbon/70 via-carbon/30 to-transparent px-4 py-4 text-center">
+          <span class="label text-ivory text-[10px]">Sofía & Mateo · Nuestra celebración</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 3. ITINERARY ============ -->
+  <section aria-labelledby="itinerario-title"
+           class="ornamental-delicate px-6 py-20 sm:py-28 bg-[#F6F2EA] border-y border-gold/20">
+    <div class="ornamental-inner mx-auto max-w-4xl">
+      <div class="text-center reveal-luxury">
+        <p class="label text-gold">Itinerario</p>
+        <h2 id="itinerario-title" class="font-cormorant italic font-normal text-carbon text-3xl sm:text-5xl mt-5">
+          Ceremonia & Recepción
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 mt-12">
+        <!-- Ceremony -->
+        <article class="text-center reveal-luxury card-luxury p-7 sm:p-9 bg-ivory/80 border border-gold/15 rounded-[2px] overflow-hidden" style="transition-delay: 0.08s;">
+          <figure class="relative aspect-[4/3] overflow-hidden">
+            <img src="assets/img/iglesia.jpg"
+                 alt="Iglesia de San Miguel Arcángel, San Miguel de Allende"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 class="block w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]">
+          </figure>
+          <div class="p-7 sm:p-9">
+            <p class="label text-gold">Ceremonia religiosa</p>
+            <h3 class="font-cormorant text-3xl sm:text-4xl text-carbon mt-4 leading-tight">
+              Iglesia de San Miguel Arcángel
+            </h3>
+            <p class="label text-carbon mt-4">17:00 h</p>
+            <p class="text-stone text-sm leading-relaxed mt-3 max-w-xs mx-auto">
+              Principal s/n, Centro<br>San Miguel de Allende, Gto.
+            </p>
+            <a href="https://maps.google.com/?q=Parroquia+de+San+Miguel+Arc%C3%A1ngel%2C+San+Miguel+de+Allende%2C+Guanajuato"
+               target="_blank" rel="noopener"
+               class="link-luxury btn-luxury label inline-block mt-6 border border-gold/35 text-carbon px-6 py-2.5 rounded-full hover:bg-gold/10 hover:border-gold transition-colors">
+              Ver mapa
+            </a>
+          </div>
+        </article>
+
+        <!-- Reception -->
+        <article class="text-center reveal-luxury card-luxury p-7 sm:p-9 bg-ivory/80 border border-gold/15 rounded-[2px] overflow-hidden" style="transition-delay: 0.18s;">
+          <figure class="relative aspect-[4/3] overflow-hidden">
+            <img src="assets/img/salon.jpg"
+                 alt="Hacienda Los Laureles, salón de recepción"
+                 width="800" height="600" loading="lazy" decoding="async"
+                 class="block w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]">
+          </figure>
+          <div class="p-7 sm:p-9">
+            <p class="label text-gold">Recepción</p>
+            <h3 class="font-cormorant text-3xl sm:text-4xl text-carbon mt-4 leading-tight">
+              Hacienda Los Laureles
+            </h3>
+            <p class="label text-carbon mt-4">19:30 h</p>
+            <p class="text-stone text-sm leading-relaxed mt-3 max-w-xs mx-auto">
+              Camino a la Madre Patria km 2.5<br>San Miguel de Allende, Gto.
+            </p>
+            <a href="https://maps.google.com/?q=Hacienda+Los+Laureles%2C+San+Miguel+de+Allende%2C+Guanajuato"
+               target="_blank" rel="noopener"
+               class="link-luxury btn-luxury label inline-block mt-6 border border-gold/35 text-carbon px-6 py-2.5 rounded-full hover:bg-gold/10 hover:border-gold transition-colors">
+              Cómo llegar
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PRACTICAL DETAILS ============ -->
+  <section aria-labelledby="detalles-title" class="ornamental-delicate px-6 py-20 sm:py-28">
+    <div class="ornamental-inner mx-auto max-w-5xl">
+      <div class="text-center reveal-luxury">
+        <p class="label text-gold">Detalles prácticos</p>
+        <h2 id="detalles-title" class="font-cormorant italic font-normal text-carbon text-3xl sm:text-5xl mt-5">
+          Lo que necesitas saber
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-1 bg-gold/20 mt-12 reveal-luxury" style="transition-delay: 0.12s;">
+        <!-- Vestimenta -->
+        <div class="card-luxury p-7 sm:p-8 text-center bg-ivory/70 border border-gold/15 rounded-[2px]">
+          <p class="label text-gold">Vestimenta</p>
+          <p class="font-cormorant text-3xl text-carbon mt-4 leading-tight">Formal</p>
+          <p class="label text-stone mt-1.5">Etiqueta</p>
+          <p class="text-stone text-sm leading-relaxed mt-4">
+            Traje oscuro o smoking para ellos; vestido largo para ellas. Evita el blanco.
+          </p>
+        </div>
+
+        <!-- Hospedaje -->
+        <div class="card-luxury p-7 sm:p-8 text-center bg-ivory/70 border border-gold/15 rounded-[2px]">
+          <p class="label text-gold">Hospedaje</p>
+          <p class="font-cormorant text-3xl text-carbon mt-4 leading-tight">Dos opciones</p>
+          <ul class="mt-4 space-y-4 text-sm">
+            <li class="border-t border-gold/25 pt-4">
+              <span class="font-cormorant text-xl text-carbon block">Hotel Matilda</span>
+              <span class="label text-stone text-[10px]">Centro · 5 min de la iglesia</span>
+            </li>
+            <li class="border-t border-gold/25 pt-4">
+              <span class="font-cormorant text-xl text-carbon block">Rosewood San Miguel</span>
+              <span class="label text-stone text-[10px]">Atanasio · 12 min de la hacienda</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mesa de regalos -->
+        <div class="card-luxury p-7 sm:p-8 text-center bg-ivory/70 border border-gold/15 rounded-[2px]">
+          <p class="label text-gold">Mesa de regalos</p>
+          <p class="font-cormorant text-3xl text-carbon mt-4 leading-tight">Tu detalle</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-stone">
+            <li class="border-t border-gold/25 pt-2">Transferencia bancaria</li>
+            <li class="border-t border-gold/25 pt-2">Sobre el día del evento</li>
+            <li class="border-t border-gold/25 pt-2">Tienda departamental</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. RSVP ============ -->
+  <section id="rsvp" aria-labelledby="rsvp-title"
+           class="ornamental-delicate px-6 py-20 sm:py-28 bg-[#F6F2EA] border-y border-gold/20">
+    <div class="ornamental-inner mx-auto max-w-2xl">
+      <div class="text-center reveal-luxury">
+        <p class="label text-gold">Confirmación</p>
+        <h2 id="rsvp-title" class="font-cormorant italic font-normal text-carbon text-3xl sm:text-5xl mt-5">
+          ¿Nos acompañas?
+        </h2>
+        <p class="text-stone text-sm sm:text-base leading-relaxed mt-5 max-w-md mx-auto">
+          Te pedimos confirmar antes del <span class="label text-carbon">30 de Septiembre de 2027</span>.
+        </p>
+      </div>
+
+      <div class="reveal-luxury mt-12" style="transition-delay: 0.1s;">
+
+        <!-- FORM -->
+        <form id="rsvp-form" novalidate
+              class="card-luxury bg-ivory/85 border border-gold/40 p-7 sm:p-10 rounded-[2px]">
+          <!-- Name -->
+          <div class="mb-7">
+            <label for="guest-name" class="label text-gold block mb-3">Nombre del invitado</label>
+            <input id="guest-name" name="name" type="text" autocomplete="name" required
+                   aria-describedby="err-name"
+                   placeholder="Escríbelo tal como aparece en tu invitación"
+                   class="w-full bg-transparent border-b border-carbon/25 focus:border-gold
+                          text-carbon placeholder:text-stone/60 font-cormorant text-xl
+                          py-2 outline-none transition-colors">
+            <p id="err-name" role="alert" class="hidden text-xs mt-2 text-[#8A2B1F]"></p>
+          </div>
+
+          <!-- Attendance -->
+          <fieldset class="mb-7" aria-describedby="err-attend">
+            <legend class="label text-gold mb-3">¿Asistirás?</legend>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label class="flex-1 flex items-center gap-3 border border-carbon/25 px-4 py-3 cursor-pointer hover:border-gold transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5">
+                <input type="radio" name="attendance" value="yes" class="accent-[#A6833B] w-4 h-4">
+                <span class="font-cormorant text-lg text-carbon">Sí, asistiré</span>
+              </label>
+              <label class="flex-1 flex items-center gap-3 border border-carbon/25 px-4 py-3 cursor-pointer hover:border-gold transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5">
+                <input type="radio" name="attendance" value="no" class="accent-[#A6833B] w-4 h-4">
+                <span class="font-cormorant text-lg text-carbon">No podré asistir</span>
+              </label>
+            </div>
+            <p id="err-attend" role="alert" class="hidden text-xs mt-2 text-[#8A2B1F]"></p>
+          </fieldset>
+
+          <!-- Pases (only when attending) -->
+          <div id="pases-wrap" class="mb-7 hidden">
+            <label for="pases" class="label text-gold block mb-3">Número de pases</label>
+            <select id="pases" name="pases"
+                    class="w-full bg-transparent border-b border-carbon/25 focus:border-gold
+                           text-carbon font-cormorant text-xl py-2 outline-none transition-colors">
+              <option value="1">1 pase</option>
+              <option value="2">2 pases</option>
+              <option value="3">3 pases</option>
+              <option value="4">4 pases</option>
+            </select>
+          </div>
+
+          <!-- Companions (real mode: pases - 1 inputs, rendered by JS) -->
+          <fieldset id="acompanantes-wrap" class="mb-7 hidden" aria-describedby="err-acompanantes">
+            <legend class="label text-gold mb-3">Acompañantes</legend>
+            <div id="acompanantes-fields"></div>
+            <p id="err-acompanantes" role="alert" class="hidden text-xs mt-2 text-[#8A2B1F]"></p>
+          </fieldset>
+
+          <!-- Message -->
+          <div class="mb-8">
+            <label for="msg" class="label text-gold block mb-3">Restricciones alimentarias o mensaje <span class="text-stone">(opcional)</span></label>
+            <textarea id="msg" name="message" rows="3"
+                      placeholder="Alergias, vegetariano, o unas palabras para nosotros"
+                      class="w-full bg-transparent border-b border-carbon/25 focus:border-gold
+                             text-carbon placeholder:text-stone/60 text-base leading-relaxed
+                             py-2 outline-none transition-colors resize-none"></textarea>
+          </div>
+
+          <!-- Server / connection errors (real mode, announced via aria-live) -->
+          <div id="rsvp-error" role="alert" aria-live="assertive" tabindex="-1"
+               class="hidden border-l-2 border-gold bg-gold/5 px-4 py-3 mb-6
+                      text-sm leading-relaxed text-[#8A2B1F]"></div>
+
+          <button type="submit"
+                  class="w-full label bg-carbon text-ivory py-4 rounded-full hover:bg-gold transition-colors
+                         disabled:opacity-60 disabled:cursor-wait">
+            Confirmar asistencia
+          </button>
+          <p id="rsvp-note" class="text-stone text-[11px] text-center mt-4">
+            Demostración: no se envían datos a ningún servidor.
+          </p>
+        </form>
+
+        <!-- CONFIRMATION STATE -->
+        <div id="rsvp-done" hidden tabindex="-1"
+             class="bg-ivory border border-gold/40 p-10 sm:p-14 text-center" aria-live="polite">
+          <svg width="64" height="64" viewBox="0 0 64 64" class="mx-auto" role="img" aria-label="Confirmación recibida">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="#A6833B" stroke-width="1"/>
+            <path d="M20 33.5l8.5 8.5L44 24" fill="none" stroke="#A6833B" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="label text-gold mt-7">Confirmación recibida</p>
+          <p class="font-cormorant text-3xl sm:text-4xl text-carbon leading-snug mt-5">
+            ¡Gracias, <span id="done-name" class="italic text-gold">invitado</span>!
+          </p>
+          <p id="done-msg" class="text-stone text-base leading-relaxed mt-4 max-w-sm mx-auto">
+            Tu confirmación ha sido recibida. Nos vemos el sábado 13 de noviembre de 2027 en
+            San Miguel de Allende.
+          </p>
+          <p id="done-detail" class="label text-carbon mt-6"></p>
+          <button type="button" id="rsvp-again"
+                  class="label mt-8 border border-gold text-carbon px-7 py-3 rounded-full
+                         hover:bg-gold hover:text-ivory transition-colors">
+            Editar mi respuesta
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section aria-label="Cierre" class="ornamental-delicate px-6 py-20 sm:py-28 text-center">
+    <div class="ornamental-inner mx-auto max-w-xl reveal-luxury">
+      <svg width="44" height="44" viewBox="0 0 92 92" aria-hidden="true" class="mx-auto opacity-80">
+        <circle cx="46" cy="46" r="44" fill="none" stroke="#A6833B" stroke-width="1"/>
+        <text x="46" y="55" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
+              font-size="30" font-style="italic" fill="#A6833B">S & M</text>
+      </svg>
+      <p class="font-cormorant italic text-2xl sm:text-3xl text-carbon leading-snug mt-8">
+        Con amor, Sofía & Mateo
+      </p>
+      <div class="hairline w-16 mx-auto mt-8" aria-hidden="true"></div>
+      <p class="label text-stone mt-8 text-[10px]">Sábado 13 · Noviembre · 2027</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-gold/30 px-6 py-8">
+  <div class="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="label text-stone text-[10px]">Invitación Clásica · Plantilla sasinvitación</p>
+    <p class="label text-stone text-[10px]">Hecha con esmero en México</p>
+  </div>
+</footer>
+
+</div><!-- /body offset -->
+
+<!-- ============ TOAST ============ -->
+<div id="toast" role="status" aria-live="polite"
+     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none
+            opacity-0 translate-y-3 transition-all duration-300 ease-out
+            bg-carbon text-ivory border-b-2 border-gold
+            px-5 py-3 rounded-full shadow-lg max-w-[92vw] text-center">
+  <span class="label text-[10px]">Te contactaremos para agendar tu sesión de edición.</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Countdown ---------- */
+  const TARGET = new Date('2027-11-13T17:00:00-06:00').getTime();
+  const els = {
+    d: document.getElementById('cd-days'),
+    h: document.getElementById('cd-hours'),
+    m: document.getElementById('cd-mins'),
+    s: document.getElementById('cd-secs')
+  };
+  const pad = (n, len) => String(Math.max(0, n)).padStart(len, '0');
+
+  function tick() {
+    const diff = TARGET - Date.now();
+    if (diff <= 0) {
+      els.d.textContent = '000'; els.h.textContent = '00';
+      els.m.textContent = '00';  els.s.textContent = '00';
+      return;
+    }
+    const sec = Math.floor(diff / 1000);
+    els.d.textContent = pad(Math.floor(sec / 86400), 3);
+    els.h.textContent = pad(Math.floor(sec / 3600) % 24, 2);
+    els.m.textContent = pad(Math.floor(sec / 60) % 60, 2);
+    els.s.textContent = pad(sec % 60, 2);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Scroll reveals ---------- */
+  const revealEls = document.querySelectorAll('.reveal-luxury');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ---------- RSVP form ---------- */
+  const form = document.getElementById('rsvp-form');
+  const done = document.getElementById('rsvp-done');
+  const pasesWrap = document.getElementById('pases-wrap');
+  const nameInput = document.getElementById('guest-name');
+  const errName = document.getElementById('err-name');
+  const errAttend = document.getElementById('err-attend');
+  const pasesSelect = document.getElementById('pases');
+  const acompanantesWrap = document.getElementById('acompanantes-wrap');
+  const acompanantesFields = document.getElementById('acompanantes-fields');
+  const errAcompanantes = document.getElementById('err-acompanantes');
+  const serverError = document.getElementById('rsvp-error');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // Real mode: event slug + guest token arrive in the query string (?e=...&t=...)
+  const queryParams = new URLSearchParams(location.search);
+  const eventSlug = queryParams.get('e');
+  const eventToken = queryParams.get('t');
+  const isRealMode = Boolean(eventSlug && eventToken);
+
+  // The "no data is sent" footnote only makes sense in demo mode
+  if (isRealMode) document.getElementById('rsvp-note').hidden = true;
+
+  // Render exactly (pases - 1) companion inputs; the titular counts as one pase
+  function renderAcompanantes() {
+    if (!isRealMode) return; // demo keeps the original, minimal form
+    const attend = form.querySelector('input[name="attendance"]:checked');
+    const count = (attend && attend.value === 'yes')
+      ? Math.max(0, Number(pasesSelect.value) - 1)
+      : 0;
+
+    acompanantesFields.innerHTML = '';
+    errAcompanantes.classList.add('hidden');
+
+    for (let i = 1; i <= count; i++) {
+      const inputId = 'acompanante-' + i;
+      const row = document.createElement('div');
+      row.className = 'mb-5 last:mb-0';
+
+      const label = document.createElement('label');
+      label.setAttribute('for', inputId);
+      label.className = 'label text-gold block mb-3';
+      label.textContent = 'Acompañante ' + i;
+
+      const input = document.createElement('input');
+      input.id = inputId;
+      input.name = 'acompanante';
+      input.type = 'text';
+      input.required = true;
+      input.setAttribute('aria-describedby', 'err-acompanantes');
+      input.placeholder = 'Tal como aparece en su invitación';
+      input.className = 'w-full bg-transparent border-b border-carbon/25 focus:border-gold ' +
+        'text-carbon placeholder:text-stone/60 font-cormorant text-xl ' +
+        'py-2 outline-none transition-colors';
+
+      row.appendChild(label);
+      row.appendChild(input);
+      acompanantesFields.appendChild(row);
+    }
+
+    acompanantesWrap.classList.toggle('hidden', count === 0);
+  }
+
+  // Show/hide pases select depending on attendance
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'attendance') {
+      pasesWrap.classList.toggle('hidden', e.target.value !== 'yes');
+      if (e.target.value) { errAttend.classList.add('hidden'); }
+      renderAcompanantes();
+    }
+    if (e.target.id === 'pases') { renderAcompanantes(); }
+    serverError.classList.add('hidden');
+  });
+  nameInput.addEventListener('input', () => {
+    errName.classList.add('hidden');
+    serverError.classList.add('hidden');
+  });
+  acompanantesFields.addEventListener('input', () => errAcompanantes.classList.add('hidden'));
+
+  function showError(node, msg) {
+    node.textContent = msg;
+    node.classList.remove('hidden');
+  }
+
+  function showServerError(msg) {
+    showError(serverError, msg);
+    serverError.focus(); // keyboard focus follows the announced error
+  }
+
+  // Shared confirmation card (used by both demo and real modes)
+  function showConfirmation(firstName, detail, message) {
+    document.getElementById('done-name').textContent = firstName;
+    document.getElementById('done-detail').textContent = detail;
+    if (message) { document.getElementById('done-msg').textContent = message; }
+
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    if (!reduceMotion) done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // POST helper; rsvp.php sits next to this page, so a relative URL always resolves
+  function postRsvp(formData) {
+    return fetch('rsvp.php', { method: 'POST', body: formData }).then((resp) => resp.json());
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    serverError.classList.add('hidden');
+
+    const name = nameInput.value.trim();
+    const attend = form.querySelector('input[name="attendance"]:checked');
+    let ok = true;
+
+    if (!name) {
+      showError(errName, 'Por favor escribe tu nombre.');
+      nameInput.focus();
+      ok = false;
+    }
+    if (!attend) {
+      showError(errAttend, 'Selecciona si podrás asistir.');
+      if (ok) form.querySelector('input[name="attendance"]').focus();
+      ok = false;
+    }
+    if (!ok) return;
+
+    const detail = attend.value === 'yes'
+      ? `Reserva de ${pasesSelect.value} pase(s)`
+      : 'Te vamos a extrañar';
+
+    // ---- Real mode: send it to the backend endpoint ----
+    if (isRealMode) {
+      const formData = new FormData();
+      formData.append('e', eventSlug);
+      formData.append('t', eventToken);
+
+      if (attend.value === 'no') {
+        // Declining only needs e, t and the action
+        formData.append('accion', 'declinar');
+      } else {
+        // Companion names must exactly match pases - 1 (titular included)
+        let firstEmpty = null;
+        const acompanantes = [];
+        acompanantesFields.querySelectorAll('input').forEach((input) => {
+          const value = input.value.trim();
+          if (!value && !firstEmpty) { firstEmpty = input; }
+          acompanantes.push({ nombre: value });
+        });
+        if (firstEmpty) {
+          showError(errAcompanantes, 'Escribe el nombre de cada acompañante.');
+          firstEmpty.focus();
+          return;
+        }
+
+        formData.append('accion', 'confirmar');
+        formData.append('pases', pasesSelect.value);
+        formData.append('mensaje', document.getElementById('msg').value.trim());
+        formData.append('acompanantes', JSON.stringify(acompanantes));
+      }
+
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+
+      try {
+        const data = await postRsvp(formData);
+        if (data && data.success) {
+          showConfirmation(name.split(' ')[0], detail, data.message);
+        } else {
+          showServerError((data && data.error) || 'No pudimos procesar tu respuesta. Inténtalo de nuevo.');
+        }
+      } catch (err) {
+        // Connection failure: report honestly, never fake success
+        showServerError('No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+      return;
+    }
+
+    // ---- Demo mode: simulated submission (no backend) ----
+    showConfirmation(name.split(' ')[0], detail, null);
+  });
+
+  document.getElementById('rsvp-again').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+    if (!reduceMotion) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ---------- Demo bar actions → toast ---------- */
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(message) {
+    toast.querySelector('span').textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-3');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-3');
+    }, 3400);
+  }
+
+  document.querySelectorAll('[data-demo-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isRequest = /solicitar/i.test(btn.textContent);
+      showToast(isRequest
+        ? 'Te contactaremos para entregarte esta plantilla.'
+        : 'Te contactaremos para agendar tu sesión de edición.');
+    });
+  });
+
+  /* ---------- Smooth scroll for anchor links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: reduceMotion ? 'auto' : 'smooth' });
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

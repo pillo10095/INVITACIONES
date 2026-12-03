@@ -1,0 +1,126 @@
+# sasinvitacion - Apache Configuration
+# Seguridad y URL Rewriting
+
+# ===== SEGURIDAD BÁSICA =====
+# Ocultar versión de Apache
+ServerSignature Off
+ServerTokens Prod
+
+# Prevenir acceso a archivos sensibles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|sql|log|ini|bak|backup|gitignore|md)$">
+    Require all denied
+</FilesMatch>
+
+# Proteger directorios sensibles
+<DirectoryMatch "(config|src|database|vendor)/">
+    Require all denied
+</DirectoryMatch>
+
+# Proteger uploads - solo permitir imágenes
+<Directory "public/uploads">
+    Options -Indexes
+    <FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|pl|py|jsp|asp|sh|cgi)$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "\.(webp|jpg|jpeg|png|gif)$">
+        Require all granted
+    </FilesMatch>
+</Directory>
+
+# ===== HEADERS DE SEGURIDAD =====
+<IfModule mod_headers.c>
+    # HSTS (requiere HTTPS en producción)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
+    # Prevenir clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevenir MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # XSS Protection (legacy pero útil)
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (ajustar según necesidades)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.mercadopago.com https://sandbox.api.mercadopago.com; frame-src https://www.mercadopago.com https://sandbox.mercadopago.com;"
+    
+    # Permissions Policy
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ===== COMPRESIÓN Y CACHE =====
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml
+    <IfModule mod_setenvif.c>
+        BrowserMatch ^Mozilla/4 gzip-only-text/html
+        BrowserMatch ^Mozilla/4\.0[678] no-gzip
+        BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+    </IfModule>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ===== URL REWRITING =====
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirigir HTTP a HTTPS (descomentar en producción con certificado SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Eliminar www (opcional)
+    # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+    
+    # Rutas públicas directas (no reescribir)
+    RewriteRule ^(assets|uploads|api_fotos\.php|crear_preferencia\.php|webhook_mercadopago\.php|rsvp\.php|subir_foto\.php|invitacion\.php) - [L]
+    
+    # Panel cliente - URLs limpias
+    RewriteRule ^cliente/panel\.php$ public/cliente/panel.php [L]
+    RewriteRule ^cliente/(.*)$ public/cliente/$1 [L]
+    
+    # Admin - URLs limpias
+    RewriteRule ^admin/dashboard\.php$ public/admin/dashboard.php [L]
+    RewriteRule ^admin/(.*)$ public/admin/$1 [L]
+    
+    # Frontpage
+    RewriteRule ^$ public/index.php [L]
+    
+    # Fallback para PHP en subdirectorios
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php [L,QSA]
+</IfModule>
+
+# ===== PHP SETTINGS (si no se puede usar php.ini) =====
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_execution_time 60
+    php_value max_input_time 60
+    php_value memory_limit 256M
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log /var/log/php_errors.log
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# ===== EVITAR LISTADO DE DIRECTORIOS =====
+Options -Indexes

@@ -1,0 +1,19 @@
+{
+  "name": "sasinvitacion",
+  "version": "1.0.0",
+  "description": "Plataforma completa para venta y gestión de invitaciones digitales interactivas para eventos (Bodas, XV Años, Bautizos, Infantiles) en México. **Listo para producción**.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
